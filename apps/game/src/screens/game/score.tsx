@@ -58,7 +58,8 @@ export default function ScoreScreen() {
 
   const laneSize = (): LaneSize => {
     const count = round.players().length;
-    return count === 1 ? "lg" : count === 2 ? "md" : "sm";
+    // Five or six lanes need a smaller size to fit.
+    return count === 1 ? "lg" : count === 2 ? "md" : count <= 4 ? "sm" : "xs";
   };
 
   // Reveal state
@@ -258,8 +259,9 @@ export default function ScoreScreen() {
       <div class="flex h-full min-h-0 gap-10">
         <div
           class={cn("flex min-h-0 min-w-0 grow flex-col justify-center", {
-            "gap-6": laneSize() !== "sm",
+            "gap-6": laneSize() !== "sm" && laneSize() !== "xs",
             "gap-2.5": laneSize() === "sm",
+            "gap-2": laneSize() === "xs",
           })}
         >
           <For

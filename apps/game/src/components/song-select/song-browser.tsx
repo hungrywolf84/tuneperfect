@@ -40,7 +40,7 @@ import {
 } from "~/hooks/use-song-filter";
 import { t } from "~/lib/i18n";
 import { groupVersions } from "~/lib/library/catalog";
-import { filterFields, filterValue, poolSorts, withFilterValue } from "~/lib/library/song-filter";
+import { defaultPoolSort, filterFields, filterValue, poolSorts, withFilterValue } from "~/lib/library/song-filter";
 import type { LibraryEntry } from "~/lib/library/types";
 import { OK, STALE, useRemoteExtras } from "~/lib/remote";
 import { playSound } from "~/lib/sound";
@@ -79,7 +79,7 @@ const [filters, setFilters] = createSignal<SongFilters>({ ...DEFAULT_FILTERS });
 const [orders, setOrders] = createSignal(new Map<string, SortOption>());
 const pool = libraryStore.pool;
 const sortOptions = () => poolSorts(pool());
-const sortOption = () => orders().get(pool()) ?? sortOptions()[0]!;
+const sortOption = () => orders().get(pool()) ?? defaultPoolSort(pool(), settingsStore.general().defaultSongSort);
 const setSortOption = (value: SortOption) => {
   const id = pool();
   setOrders((previous) => new Map(previous).set(id, value));

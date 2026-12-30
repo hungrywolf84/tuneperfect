@@ -15,6 +15,7 @@ const defaultSettings: SettingsStore = {
     audioMode: "normal",
     micPlaybackEnabled: false,
     songSelectStyle: "coverflow",
+    defaultSongSort: "artist",
     singingView: "classic",
     outputLatency: 0,
     visualEffects: "full",
@@ -43,7 +44,7 @@ export const initializeSettings = settingsStoreInstance.initialize;
 
 export type Microphone = SettingsStore["microphones"][number];
 /** Players per round, so microphones: wired ones and phone slots together. */
-export const MAX_MICROPHONES = 4;
+export const MAX_MICROPHONES = 6;
 
 export type VolumeSettings = SettingsStore["volume"];
 export type GeneralSettings = SettingsStore["general"];

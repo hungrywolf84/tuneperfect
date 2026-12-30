@@ -91,6 +91,13 @@ export default function GeneralSettingsScreen() {
         t(`settings.sections.general.songSelectStyleOptions.${value as "coverflow" | "grid" | "list"}`),
     }),
     select({
+      label: t("settings.sections.general.defaultSongSort"),
+      value: () => general.defaultSongSort,
+      options: ["artist", "date"],
+      onChange: (value) => edit("defaultSongSort", value as "artist" | "date"),
+      renderValue: (value) => t(`settings.sections.general.defaultSongSortOptions.${value as "artist" | "date"}`),
+    }),
+    select({
       label: t("settings.sections.general.singingView"),
       value: () => general.singingView,
       options: ["classic", "scrolling"],

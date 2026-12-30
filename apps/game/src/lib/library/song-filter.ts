@@ -18,6 +18,12 @@ export const poolSorts = (pool: SongPool): SortOption[] =>
       ? ["order", "artist", "title", "year"]
       : ["artist", "title", "year", "date"];
 
+/** The order a pool opens in. `preferred` only replaces the artist order, so pools with an order of their own keep it. */
+export const defaultPoolSort = (pool: SongPool, preferred: SortOption): SortOption => {
+  const options = poolSorts(pool);
+  return options[0] === "artist" && options.includes(preferred) ? preferred : options[0]!;
+};
+
 const collator = new Intl.Collator(undefined, { sensitivity: "base" });
 
 /** Collation rank of each item's key (equal keys share a rank), so sorting compares integers. */

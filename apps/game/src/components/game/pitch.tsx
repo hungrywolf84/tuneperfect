@@ -3,6 +3,7 @@ import { createMemo, createRenderEffect, createSignal, For, onSettled, Show } fr
 import { cn } from "~/lib/cn";
 import { effectsEnabled } from "~/lib/fx";
 import { useGame } from "~/lib/game/game-context";
+import { usesGridLayout } from "~/lib/game/layout";
 import { noteRow, sungNoteRow } from "~/lib/game/note-rows";
 import { type ProcessedBeat, usePlayer } from "~/lib/game/player-context";
 import { addProcessedBeat, type ProcessedNoteGroup } from "~/lib/game/processed-notes";
@@ -19,6 +20,8 @@ export default function Pitch() {
   const player = usePlayer();
   const isCompact = () => game.playerCount() > 2;
   const rowCount = () => (isCompact() ? 12 : 16);
+  // Lanes in the grid are half as wide, so they use less side padding.
+  const isGrid = () => usesGridLayout(game.playerCount());
 
   const averageNote = createMemo(() => {
     const phrase = player.phrase();
@@ -115,7 +118,13 @@ export default function Pitch() {
   });
 
   return (
-    <div class={cn("grid grow", { "px-48 py-[1cqh]": isCompact(), "px-48 py-[2cqh]": !isCompact() })}>
+    <div
+      class={cn("grid grow", {
+        "px-[6cqw] py-[1cqh]": isGrid(),
+        "px-48 py-[1cqh]": isCompact() && !isGrid(),
+        "px-48 py-[2cqh]": !isCompact(),
+      })}
+    >
       <div
         style={{
           "grid-template-rows": `repeat(${rowCount()},1fr)`,

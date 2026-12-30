@@ -12,7 +12,7 @@ import { songsStore } from "~/stores/songs";
 
 /** The playground's own memory of its singer input; only the playground reads it. */
 const SINGER_KEY = "tp.playground.simulatedSinger";
-const COLORS = ["sky", "red", "green", "yellow"];
+const COLORS = ["sky", "red", "green", "yellow", "pink", "purple"];
 
 /** Stand-ins when fewer microphones are set up than players: they record nothing. */
 const fakeMicrophone = (index: number): Microphone => ({
@@ -79,7 +79,7 @@ export default function PlaygroundScreen() {
         <h1 class="text-xl font-bold">Playground</h1>
         <label class="flex items-center gap-2">
           Players
-          <For each={[1, 2, 3, 4]}>
+          <For each={[1, 2, 3, 4, 5, 6]}>
             {(count) => (
               <button
                 type="button"

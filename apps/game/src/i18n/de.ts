@@ -383,8 +383,6 @@ const de = {
     nowSinging: "Jetzt singen",
     pitchAccuracy: "Tongenauigkeit",
     songFailed: "Der Song konnte nicht abgespielt werden",
-    youtubeBlocked:
-      "YouTube blockiert wahrscheinlich deine Internetverbindung. Schalte dein VPN ein oder aus oder versuche es später noch einmal",
     microphonesFailed: "Die Mikrofone konnten nicht gestartet werden",
     phraseRating: {
       perfect: "Perfekt",
@@ -422,6 +420,11 @@ const de = {
           coverflow: "Coverflow",
           grid: "Raster",
           list: "Liste",
+        },
+        defaultSongSort: "Standard-Songreihenfolge",
+        defaultSongSortOptions: {
+          artist: "Künstler",
+          date: "Neueste zuerst",
         },
         singingView: "Gesangsansicht",
         singingViewOptions: {
@@ -507,16 +510,6 @@ const de = {
         notLoggedIn: "Nicht angemeldet",
         clearIndex: "Songindex löschen",
         indexCleared: "Songindex gelöscht.",
-        youtube: {
-          signIn: "Bei YouTube anmelden (optional)",
-          signingIn: "Warte auf das Anmeldefenster",
-          signOut: "Von YouTube abmelden",
-          signedIn: "Bei YouTube angemeldet",
-          failed: "Das hat nicht geklappt. Prüfe deine Verbindung und versuch es noch mal.",
-          optional: "Online-Songs laufen auch ohne Anmeldung bei YouTube.",
-          why: "Wenn YouTube wissen will, dass du kein Bot bist, kann eine Anmeldung helfen. Gesungene Songs können dann in deinem YouTube-Verlauf auftauchen.",
-          history: "Du bist bei YouTube angemeldet. Gesungene Songs können in deinem YouTube-Verlauf auftauchen.",
-        },
       },
       credits: {
         title: "Credits",

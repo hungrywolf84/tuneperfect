@@ -378,8 +378,6 @@ const en = {
     nowSinging: "Now Singing",
     pitchAccuracy: "Pitch accuracy",
     songFailed: "Couldn't play the song",
-    youtubeBlocked:
-      "YouTube is probably blocking your internet connection. Turn your VPN on or off, or try again later",
     microphonesFailed: "Couldn't start the microphones",
     phraseRating: {
       perfect: "Perfect",
@@ -417,6 +415,11 @@ const en = {
           coverflow: "Coverflow",
           grid: "Grid",
           list: "List",
+        },
+        defaultSongSort: "Default Song Order",
+        defaultSongSortOptions: {
+          artist: "Artist",
+          date: "Newest First",
         },
         singingView: "Singing View",
         singingViewOptions: {
@@ -501,16 +504,6 @@ const en = {
         notLoggedIn: "Not logged in",
         clearIndex: "Clear Song Index",
         indexCleared: "Song index cleared.",
-        youtube: {
-          signIn: "Sign in to YouTube (optional)",
-          signingIn: "Waiting for the sign-in window",
-          signOut: "Sign out of YouTube",
-          signedIn: "Signed in to YouTube",
-          failed: "That didn't work. Check your connection and try again.",
-          optional: "Online songs also play without signing in to YouTube.",
-          why: "If YouTube asks you to confirm that you're not a bot, signing in can help. Songs you sing may then show up in your YouTube history.",
-          history: "You're signed in to YouTube. Songs you sing may show up in your YouTube history.",
-        },
       },
       credits: {
         title: "Credits",

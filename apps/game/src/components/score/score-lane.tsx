@@ -13,7 +13,7 @@ import TagChip from "../fx/tag-chip";
 import Avatar from "../ui/avatar";
 import RankArt from "./rank-art";
 
-export type LaneSize = "lg" | "md" | "sm";
+export type LaneSize = "lg" | "md" | "sm" | "xs";
 
 interface ScoreLaneProps {
   result: PlayerResult;
@@ -33,13 +33,18 @@ interface ScoreLaneProps {
 }
 
 // Every row has a fixed height so revealing the tier or stats never moves anything.
-const NAME_LINE = { lg: "h-12 text-xl", md: "h-10 text-xl", sm: "h-9 text-lg" } as const;
-const BAR_HEIGHT = { lg: "min(11cqh, 6cqw)", md: "min(8cqh, 4.5cqw)", sm: "min(5.2cqh, 3cqw)" } as const;
-const SCORE_TEXT = { lg: "text-6xl", md: "text-5xl", sm: "text-4xl" } as const;
-const STATS_ROW = { lg: "h-8 text-lg", md: "h-8 text-base", sm: "h-6 text-sm" } as const;
+const NAME_LINE = { lg: "h-12 text-xl", md: "h-10 text-xl", sm: "h-9 text-lg", xs: "h-8 text-base" } as const;
+const BAR_HEIGHT = {
+  lg: "min(11cqh, 6cqw)",
+  md: "min(8cqh, 4.5cqw)",
+  sm: "min(5.2cqh, 3cqw)",
+  xs: "min(4cqh, 2.4cqw)",
+} as const;
+const SCORE_TEXT = { lg: "text-6xl", md: "text-5xl", sm: "text-4xl", xs: "text-3xl" } as const;
+const STATS_ROW = { lg: "h-8 text-lg", md: "h-8 text-base", sm: "h-6 text-sm", xs: "h-5 text-xs" } as const;
 /** Sticker height relative to the bar: tall solo bars need less, thin four-player bars a bit more. */
-const STICKER_SCALE = { lg: 1.2, md: 1.35, sm: 1.35 } as const;
-const AVATAR = { lg: "h-10 w-10", md: "h-8 w-8", sm: "h-7 w-7" } as const;
+const STICKER_SCALE = { lg: 1.2, md: 1.35, sm: 1.35, xs: 1.4 } as const;
+const AVATAR = { lg: "h-10 w-10", md: "h-8 w-8", sm: "h-7 w-7", xs: "h-6 w-6" } as const;
 
 /** Winner sparkles around the sticker: position and size relative to it, twinkle delay in seconds. */
 const SPARKLES = [
@@ -126,8 +131,8 @@ export default function ScoreLane(props: ScoreLaneProps) {
     <div ref={lane} class="isolate w-full pr-[5cqw]">
       <div
         class={cn("flex min-w-0 flex-col", {
-          "gap-2": props.size !== "sm",
-          "gap-1": props.size === "sm",
+          "gap-2": props.size !== "sm" && props.size !== "xs",
+          "gap-1": props.size === "sm" || props.size === "xs",
         })}
       >
         <div ref={nameLine} class={`relative flex min-w-0 shrink-0 items-center gap-3 ${NAME_LINE[props.size]}`}>

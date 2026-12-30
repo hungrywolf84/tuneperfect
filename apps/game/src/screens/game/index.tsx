@@ -15,6 +15,7 @@ import { useNavigation } from "~/hooks/navigation";
 import { cn } from "~/lib/cn";
 import { bottomLyricsPlayer as pickBottomLyricsPlayer } from "~/lib/game/duet";
 import { createGame } from "~/lib/game/game";
+import { gridPosition, gridRowCount, usesGridLayout } from "~/lib/game/layout";
 import { t } from "~/lib/i18n";
 import { phoneMics } from "~/lib/phone-mic";
 import { count, report } from "~/lib/report";
@@ -192,10 +193,10 @@ export default function GameScreen() {
     void navigate({ to: "/game/restart", replace: true });
   };
 
-  const handleError = (message = t("game.songFailed")) =>
+  const handleError = () =>
     endOnce(() => {
       countOutcome("failed");
-      notify({ message, intent: "error" });
+      notify({ message: t("game.songFailed"), intent: "error" });
       const current = queueStore.state().current;
       if (current && current.id === roundStore.settings()?.queueItemId) {
         const failed = current.ref ?? current.medley[roundStore.results().length]?.song.ref;
@@ -209,8 +210,12 @@ export default function GameScreen() {
   const playerCount = createMemo(() => players().length);
 
   const useQuadLayout = createMemo(() => playerCount() >= 3);
-  const topPlayerCount = createMemo(() => (useQuadLayout() ? 2 : 1));
-  const bottomPlayerCount = createMemo(() => (useQuadLayout() ? 2 : 1));
+  // Five or six players are laid out as a two-column grid instead of full-width rows. The left column
+  // takes the place of the top half and the right column that of the bottom half.
+  const useGridLayout = createMemo(() => usesGridLayout(playerCount()));
+  const gridRows = createMemo(() => gridRowCount(playerCount()));
+  const topPlayerCount = createMemo(() => (useGridLayout() ? gridRows() : useQuadLayout() ? 2 : 1));
+  const bottomPlayerCount = createMemo(() => (useGridLayout() ? playerCount() - gridRows() : useQuadLayout() ? 2 : 1));
 
   const topPlayers = createMemo(() => players().slice(0, topPlayerCount()));
   const bottomPlayers = createMemo(() => {
@@ -249,7 +254,7 @@ export default function GameScreen() {
                         class="h-full w-full"
                         song={localSong()}
                         onEnded={handleEnded}
-                        onError={() => handleError()}
+                        onError={handleError}
                         onVideoFailed={() => {
                           videoFailed = true;
                         }}
@@ -268,7 +273,7 @@ export default function GameScreen() {
                       audioYoutubeId={usdbAudioYoutubeId()}
                       videoYoutubeId={usdbVideoYoutubeId()}
                       onEnded={handleEnded}
-                      onError={(blocked) => handleError(blocked ? t("game.youtubeBlocked") : undefined)}
+                      onError={handleError}
                     />
                   </Show>
                 </div>
@@ -283,42 +288,75 @@ export default function GameScreen() {
                     position="top"
                   />
 
-                  <div class="flex grow flex-col" style={{ flex: topPlayerCount() }}>
-                    <For each={topPlayers()}>
-                      {(_, index) => (
-                        <>
-                          <PlayerLane index={index()} position="top" />
-                          <Show when={index() < topPlayerCount() - 1}>
+                  <Show
+                    when={useGridLayout()}
+                    fallback={
+                      <>
+                        <div class="flex grow flex-col" style={{ flex: topPlayerCount() }}>
+                          <For each={topPlayers()}>
+                            {(_, index) => (
+                              <>
+                                <PlayerLane index={index()} position="top" />
+                                <Show when={index() < topPlayerCount() - 1}>
+                                  <div class="h-px bg-white/20" />
+                                </Show>
+                              </>
+                            )}
+                          </For>
+                        </div>
+
+                        <div class={cn("relative z-10", { "h-10": !useQuadLayout(), "h-7": useQuadLayout() })}>
+                          <Progress />
+                        </div>
+
+                        <div class="flex grow flex-col" style={{ flex: useQuadLayout() ? 2 : 1 }}>
+                          <For each={bottomPlayers()}>
+                            {(_, index) => {
+                              const actualIndex = () => topPlayerCount() + index();
+                              return (
+                                <>
+                                  <Show when={index() > 0}>
+                                    <div class="h-px bg-white/20" />
+                                  </Show>
+                                  <PlayerLane index={actualIndex()} position="bottom" />
+                                </>
+                              );
+                            }}
+                          </For>
+                          <Show when={playerCount() === 3}>
                             <div class="h-px bg-white/20" />
+                            <div class="flex-1" />
                           </Show>
-                        </>
-                      )}
-                    </For>
-                  </div>
+                        </div>
+                      </>
+                    }
+                  >
+                    {/* `grid-flow-col` fills the left column first; `minmax(0, 1fr)` keeps the rows equally tall. */}
+                    <div
+                      class="grid min-h-0 grow grid-flow-col grid-cols-2"
+                      style={{ "grid-template-rows": `repeat(${gridRows()}, minmax(0, 1fr))` }}
+                    >
+                      <For each={players()}>
+                        {(_, index) => {
+                          const position = () => gridPosition(index(), playerCount());
+                          return (
+                            <div
+                              class={cn("flex min-h-0 min-w-0 border-white/20", {
+                                "border-l": position().column > 0,
+                                "border-t": position().row > 0,
+                              })}
+                            >
+                              <PlayerLane index={index()} position="top" />
+                            </div>
+                          );
+                        }}
+                      </For>
+                    </div>
 
-                  <div class={cn("relative z-10", { "h-10": !useQuadLayout(), "h-7": useQuadLayout() })}>
-                    <Progress />
-                  </div>
-
-                  <div class="flex grow flex-col" style={{ flex: useQuadLayout() ? 2 : 1 }}>
-                    <For each={bottomPlayers()}>
-                      {(_, index) => {
-                        const actualIndex = () => topPlayerCount() + index();
-                        return (
-                          <>
-                            <Show when={index() > 0}>
-                              <div class="h-px bg-white/20" />
-                            </Show>
-                            <PlayerLane index={actualIndex()} position="bottom" />
-                          </>
-                        );
-                      }}
-                    </For>
-                    <Show when={playerCount() === 3}>
-                      <div class="h-px bg-white/20" />
-                      <div class="flex-1" />
-                    </Show>
-                  </div>
+                    <div class="relative z-10 h-7">
+                      <Progress />
+                    </div>
+                  </Show>
 
                   <Lyrics
                     voiceIndex={bottomLyricsPlayer()?.voice ?? 0}

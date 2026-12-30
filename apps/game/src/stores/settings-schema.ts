@@ -49,6 +49,8 @@ export const settingsStoreSchema = v.object({
     audioMode: v.fallback(v.picklist(["normal", "preferInstrumental"]), "normal"),
     micPlaybackEnabled: v.fallback(v.boolean(), false),
     songSelectStyle: v.fallback(v.picklist(["coverflow", "grid", "list"]), "coverflow"),
+    /** The order the local song list opens in: by artist, or the most recently added songs first. */
+    defaultSongSort: v.fallback(v.picklist(["artist", "date"]), "artist"),
     /** Classic pages of notes, or notes scrolling past a now-line. */
     singingView: v.fallback(v.picklist(["classic", "scrolling"]), "classic"),
     outputLatency: v.fallback(v.number(), 0),

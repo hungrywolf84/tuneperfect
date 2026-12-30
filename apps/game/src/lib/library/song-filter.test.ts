@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { DEFAULT_FILTERS, type SongFilters, type SongLike } from "~/hooks/use-song-filter";
 
 import {
+  defaultPoolSort,
   filterFields,
   filterPredicates,
   filterValue,
@@ -46,6 +47,22 @@ describe("poolSorts", () => {
       "Under Pressure",
       "99 Luftballons",
     ]);
+  });
+});
+
+describe("defaultPoolSort", () => {
+  it("opens the artist pools in the preferred order", () => {
+    for (const pool of ["local", "mixed", "favorites"] as const) {
+      expect(defaultPoolSort(pool, "artist")).toBe("artist");
+      expect(defaultPoolSort(pool, "date")).toBe("date");
+    }
+  });
+
+  it("leaves pools with an order of their own alone", () => {
+    expect(defaultPoolSort("usdb", "date")).toBe("views");
+    expect(defaultPoolSort("usdb", "artist")).toBe("views");
+    expect(defaultPoolSort("recent", "date")).toBe("order");
+    expect(defaultPoolSort("playlist:abc", "artist")).toBe("order");
   });
 });
 

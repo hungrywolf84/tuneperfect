@@ -3,6 +3,7 @@ import { createMemo, createRenderEffect, createSignal, createUniqueId, For, onSe
 import { cn } from "~/lib/cn";
 import { effectsEnabled } from "~/lib/fx";
 import { useGame } from "~/lib/game/game-context";
+import { usesGridLayout } from "~/lib/game/layout";
 import { getGapTolerance } from "~/lib/game/pitch";
 import { usePlayer } from "~/lib/game/player-context";
 import { addProcessedBeat, type ProcessedNoteGroup } from "~/lib/game/processed-notes";
@@ -93,6 +94,8 @@ export default function ScrollingLane() {
   // Fixed per round, like the classic lane. More rows than the classic lane's, with slimmer bars:
   // with time running sideways, the tune reads best as a flat line, like Let's Sing's.
   const compact = untrack(() => game.playerCount() > 2);
+  // Lanes in the grid are half as wide, so they use less side padding.
+  const grid = untrack(() => usesGridLayout(game.playerCount()));
   const rows = compact ? 18 : 24;
   const margin = compact ? 2 : 3;
 
@@ -345,7 +348,13 @@ export default function ScrollingLane() {
   });
 
   return (
-    <div class={cn("relative grow overflow-hidden px-48", { "py-[1cqh]": compact, "py-[2cqh]": !compact })}>
+    <div
+      class={cn("relative grow overflow-hidden", {
+        "px-[6cqw] py-[1cqh]": grid,
+        "px-48 py-[1cqh]": compact && !grid,
+        "px-48 py-[2cqh]": !compact,
+      })}
+    >
       {/* Lyric text size for syllables, read once for measuring. */}
       <span
         ref={syllableProbe}
